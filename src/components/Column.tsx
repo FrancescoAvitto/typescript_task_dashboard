@@ -8,10 +8,9 @@ interface ColumnProps {
     column: ColumnType;
     tasks: Task[];
     onEditTask?: (task: Task) => void;
-    onDeleteTask?: (taskId: string) => void;
 }
 
-export const Column: React.FC<ColumnProps> = ({ column, tasks, onEditTask, onDeleteTask }) => {
+export const Column: React.FC<ColumnProps> = ({ column, tasks, onEditTask }) => {
     const { setNodeRef } = useDroppable({
         id: column.id,
         data: {
@@ -33,7 +32,6 @@ export const Column: React.FC<ColumnProps> = ({ column, tasks, onEditTask, onDel
                             key={task.id}
                             task={task}
                             onClick={() => onEditTask?.(task)}
-                            onDelete={() => onDeleteTask?.(task.id)}
                         />
                     ))}
                     {tasks.length === 0 && (

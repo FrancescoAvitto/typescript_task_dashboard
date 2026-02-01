@@ -245,7 +245,6 @@ export const Board: React.FC = () => {
                             column={col}
                             tasks={filteredTasks.filter(t => t.status === col.id)}
                             onEditTask={handleEditTask}
-                            onDeleteTask={handleDeleteTask}
                         />
                     ))}
                 </div>
